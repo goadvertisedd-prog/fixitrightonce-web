@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lumina & Form - Premium lighting and sculptural design studio creating bespoke illumination art">
+    <title>Lumina & Form | Premium Lighting Design Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header class="site-header" role="banner">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Lumina &amp; Form</span>
+            </div>
+            <nav class="site-nav" role="navigation" aria-label="Main navigation">
+                <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+                    <span class="hamburger"></span>
+                </button>
+                <ul id="nav-menu" class="nav-menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#showcase">Showcase</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section with 3D Model -->
+        <section id="hero" class="hero-section" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 id="hero-title">Sculptural Lighting for Modern Spaces</h1>
+                    <p class="hero-subtitle">Where illumination meets art. Bespoke lighting design that transforms spaces into experiences.</p>
+                    <a href="#showcase" class="btn btn-primary">Explore Collection</a>
+                </div>
+            </div>
+            <div class="hero-3d-wrapper" aria-label="Interactive 3D model of Helix Pendant Lamp">
+                <canvas id="model-canvas"></canvas>
+                <div class="model-fallback" aria-hidden="false">
+                    <div class="fallback-content">
+                        <svg class="fallback-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <p>3D model loading...</p>
+                        <p class="fallback-hint">Your browser may not support WebGL</p>
+                    </div>
+                </div>
+                <div class="model-controls">
+                    <button id="rotate-btn" class="control-btn" aria-label="Auto-rotate model">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+                        </svg>
+                    </button>
+                    <button id="reset-btn" class="control-btn" aria-label="Reset view">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase Section -->
+        <section id="showcase" class="showcase-section" aria-labelledby="showcase-title">
+            <div class="container">
+                <h2 id="showcase-title" class="section-title">Featured Collection</h2>
+                <p class="section-subtitle">Curated pieces that define contemporary lighting</p>
+                
+                <div class="gallery-grid" role="list">
+                    <article class="gallery-item" role="listitem">
+                        <div class="image-wrapper">
+                            <div class="gallery-image gallery-image-1"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">Helix Pendant</h3>
+                            <p class="item-desc">Twisted glass sculpture with warm ambient glow</p>
+                            <span class="item-price">From $1,250</span>
+                        </div>
+                    </article>
+                    
+                    <article class="gallery-item" role="listitem">
+                        <div class="image-wrapper">
+                            <div class="gallery-image gallery-image-2"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">Orb Sphere</h3>
+                            <p class="item-desc">Geometric perfection in blown glass</p>
+                            <span class="item-price">From $890</span>
+                        </div>
+                    </article>
+                    
+                    <article class="gallery-item" role="listitem">
+                        <div class="image-wrapper">
+                            <div class="gallery-image gallery-image-3"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">Cube Prism</h3>
+                            <p class="item-desc">Angular light diffusion for modern interiors</p>
+                            <span class="item-price">From $1,050</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about-content">
+                    <h2 id="about-title" class="section-title">The Art of Illumination</h2>
+                    <div class="about-text">
+                        <p>At Lumina & Form, we believe lighting is more than utility—it's an emotional experience. Each piece is meticulously crafted to transform spaces, casting light that dances with shadow to create atmosphere and depth.</p>
+                        <p>Our designs merge mathematical precision with artistic intuition, resulting in sculptural fixtures that serve as both functional lighting and standalone art pieces.</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">150+</span>
+                            <span class="stat-label">Custom Projects</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Design Awards</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Years Crafting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact/Inquiry Section -->
+        <section id="contact" class="contact-section" aria-labelledby="contact-title">
+            <div class="container">
+                <h2 id="contact-title" class="section-title">Begin Your Project</h2>
+                <p class="section-subtitle">Inquire about custom lighting solutions for your space</p>
+                
+                <div class="contact-wrapper">
+                    <form id="inquiry-form" class="inquiry-form" novalidate>
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="name" name="name" required aria-required="true" autocomplete="name" placeholder="Your name">
+                            <span class="error-message" role="alert" aria-live="polite"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" required aria-required="true" autocomplete="email" placeholder="your@email.com">
+                            <span class="error-message" role="alert" aria-live="polite"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interest">Project Interest <span class="required" aria-hidden="true">*</span></label>
+                            <select id="interest" name="interest" required aria-required="true">
+                                <option value="">Select an option</option>
+                                <option value="residential">Residential Lighting</option>
+                                <option value="commercial">Commercial Space</option>
+                                <option value="custom">Custom Commission</option>
+                                <option value="consultation">Design Consultation</option>
+                            </select>
+                            <span class="error-message" role="alert" aria-live="polite"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Project Details <span class="required" aria-hidden="true">*</span></label>
+                            <textarea id="message" name="message" required aria-required="true" rows="5" placeholder="Tell us about your space and vision..."></textarea>
+                            <span class="error-message" role="alert" aria-live="polite"></span>
+                        </div>
+                        
+                        <div class="form-group form-group-checkbox">
+                            <input type="checkbox" id="privacy" name="privacy" required aria-required="true">
+                            <label for="privacy">I agree to the privacy policy and consent to be contacted about my inquiry.</label>
+                            <span class="error-message" role="alert" aria-live="polite"></span>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <span class="btn-text">Send Inquiry</span>
+                            <span class="btn-loading" aria-hidden="true">Sending...</span>
+                        </button>
+                    </form>
+                    
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <h3>Studio Hours</h3>
+                            <p>Monday - Friday: 9am - 6pm<br>Saturday: 10am - 4pm</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Visit Us</h3>
+                            <p>1247 Design District<br>Metro City, MC 10001</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+            <div class="modal-content">
+                <div class="modal-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                </div>
+                <h3 id="modal-title">Inquiry Received</h3>
+                <p>Thank you for your interest in Lumina & Form. We have received your inquiry and will be in touch within 24-48 hours.</p>
+                <button class="btn btn-primary" id="close-modal">Close</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text">Lumina &amp; Form</span>
+                    <p>Premium lighting and sculptural design</p>
+                </div>
+                <div class="footer-links">
+                    <p>&copy; 2024 Lumina & Form. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
