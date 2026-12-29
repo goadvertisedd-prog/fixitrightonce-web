@@ -955,3 +955,9 @@ ul {
     color: #000;
   }
 }
+
+/* Rendering recovery: visible asset before JavaScript or WebGL is ready. */
+.model-fallback .fallback-content{width:100%;padding:1rem;min-width:0;max-width:100%}
+.model-poster{display:block;width:min(100%,560px);max-height:65%;height:auto;margin:0 auto 1rem;object-fit:contain}
+.model-fallback .fallback-content p{margin:.35rem 0}
+.control-btn:disabled{opacity:.45;cursor:not-allowed}
