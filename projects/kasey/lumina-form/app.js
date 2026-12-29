@@ -20,7 +20,8 @@
     camera: null,
     renderer: null,
     model: null,
-    animationId: null
+    animationId: null,
+    viewerFailed: false
   };
 
   const $ = (selector) => document.querySelector(selector);
@@ -121,7 +122,7 @@
       try {
         const gltf = await loader.loadAsync(CONFIG.modelPath);
         clearTimeout(timeoutId);
-        if (timedOut || !state.renderer || !gltf?.scene) return;
+        if (timedOut || state.viewerFailed || !state.renderer || !gltf?.scene) return;
         state.model = gltf.scene;
         this.centerModel();
         state.scene.add(state.model);
@@ -149,6 +150,7 @@
     },
 
     showFallback(message) {
+      state.viewerFailed = true;
       if (state.animationId) cancelAnimationFrame(state.animationId);
       state.animationId = null;
       state.isRotating = false;
@@ -177,10 +179,11 @@
       if (!container) return;
       state.camera.aspect = container.offsetWidth / container.offsetHeight;
       state.camera.updateProjectionMatrix();
-      state.renderer.setSize(container.offsetWidth, container.offsetHeight);
+      try { state.renderer.setSize(container.offsetWidth, container.offsetHeight); } catch (error) { this.showFallback('3D resize failed — static model preview'); }
     },
 
     toggleRotation() {
+      if (state.viewerFailed || !state.model) return;
       state.isRotating = !state.isRotating;
       const btn = $('#rotate-btn');
       if (btn) btn.setAttribute('aria-pressed', state.isRotating);
