@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Lumina & Form - Premium lighting and sculptural design studio creating bespoke illumination art">
     <title>Lumina & Form | Premium Lighting Design Studio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=interactive-v2">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -42,6 +42,7 @@
             </div>
             <div class="hero-3d-wrapper" aria-label="3D model showcase with static fallback">
                 <canvas id="model-canvas"></canvas>
+                <p id="viewer-status" class="viewer-status" role="status">Static preview · interactive 3D initializing</p>
                 <div class="model-fallback" aria-hidden="false">
                     <div class="fallback-content">
                         <img class="model-poster" src="model-preview.svg" alt="Static view of the actual gold ring model"><p role="status">Static model preview</p><p class="fallback-hint">Interactive rotation becomes available when 3D rendering is ready.</p>
@@ -225,9 +226,6 @@
         </div>
     </footer>
 
-    <!-- Three.js Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="app.js"></script>
+    <script src="app-interactive-v2.js" defer></script>
 </body>
 </html>
