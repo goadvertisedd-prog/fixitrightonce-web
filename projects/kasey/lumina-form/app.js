@@ -20,7 +20,8 @@
     camera: null,
     renderer: null,
     model: null,
-    animationId: null
+    animationId: null,
+    viewerFailed: false
   };
 
   const $ = (selector) => document.querySelector(selector);
@@ -40,24 +41,21 @@
       const canvas = $(`#${CONFIG.canvasId}`);
       if (!canvas) return;
 
+      const controls = [$('#rotate-btn'), $('#reset-btn')];
+      controls.forEach(btn => { if (btn) btn.disabled = true; });
+      canvas.addEventListener('webglcontextlost', event => {
+        event.preventDefault();
+        this.showFallback('3D context lost — static model preview');
+      });
       state.isWebGLSupported = this.checkWebGLSupport();
-      if (!state.isWebGLSupported) {
-        this.showFallback('WebGL not supported');
-        return;
+      if (!state.isWebGLSupported) return this.showFallback('Interactive 3D unavailable — static model preview');
+      if (!window.THREE?.Scene || !window.THREE?.GLTFLoader) return this.showFallback('3D renderer unavailable — static model preview');
+      try {
+        this.createScene();
+        this.loadModel();
+      } catch (error) {
+        this.showFallback('3D initialization failed — static model preview');
       }
-
-      if (!window.THREE || !window.THREE.Scene) {
-        this.showFallback('3D library loading...');
-        setTimeout(() => {
-          if (window.THREE && window.THREE.Scene) {
-            this.createScene();
-          }
-        }, 2000);
-        return;
-      }
-
-      this.createScene();
-      this.loadModel();
     },
 
     checkWebGLSupport() {
@@ -104,10 +102,8 @@
       rimLight.position.set(-5, 5, -3);
       state.scene.add(rimLight);
 
-      $('.model-fallback')?.classList.add('hidden');
       window.addEventListener('resize', debounce(() => this.onResize(), 250));
       this.onResize();
-      this.animate();
     },
 
     async loadModel() {
@@ -117,41 +113,28 @@
       }
 
       const loader = new THREE.GLTFLoader();
+      let timedOut = false;
       const timeoutId = setTimeout(() => {
-        if (!state.model) this.showFallback('Model loading timed out');
+        timedOut = true;
+        this.showFallback('3D loading timed out — static model preview');
       }, CONFIG.loadingTimeout);
 
       try {
         const gltf = await loader.loadAsync(CONFIG.modelPath);
         clearTimeout(timeoutId);
+        if (timedOut || state.viewerFailed || !state.renderer || !gltf?.scene) return;
         state.model = gltf.scene;
-        this.applyAssetProperties();
         this.centerModel();
         state.scene.add(state.model);
+        state.renderer.render(state.scene, state.camera);
         $('.model-fallback')?.classList.add('hidden');
+        [$('#rotate-btn'), $('#reset-btn')].forEach(btn => { if (btn) btn.disabled = false; });
+        this.animate();
       } catch (error) {
         clearTimeout(timeoutId);
         console.error('Error loading model:', error);
-        this.showFallback('Unable to load 3D model');
+        this.showFallback('Unable to load 3D model — static model preview');
       }
-    },
-
-    applyAssetProperties() {
-      fetch('asset.json')
-        .then(res => res.json())
-        .then(asset => {
-          if (!state.model) return;
-          const color = new THREE.Color(asset.color[0], asset.color[1], asset.color[2]);
-          state.model.traverse((child) => {
-            if (child.isMesh && child.material) {
-              child.material.color.copy(color);
-              child.material.metalness = 0.6;
-              child.material.roughness = 0.3;
-            }
-          });
-          if (asset.scale) state.model.scale.multiplyScalar(asset.scale);
-        })
-        .catch(err => console.warn('Could not load asset.json:', err));
     },
 
     centerModel() {
@@ -159,14 +142,19 @@
       const box = new THREE.Box3().setFromObject(state.model);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
-      state.model.position.x += (state.model.position.x - center.x);
-      state.model.position.y += (state.model.position.y - center.y);
-      state.model.position.z += (state.model.position.z - center.z);
       const maxDim = Math.max(size.x, size.y, size.z);
-      state.model.scale.setScalar(3 / maxDim);
+      if (!Number.isFinite(maxDim) || maxDim <= 0) throw new Error('Invalid model dimensions');
+      const factor = 3 / maxDim;
+      state.model.scale.multiplyScalar(factor);
+      state.model.position.sub(center.multiplyScalar(factor));
     },
 
     showFallback(message) {
+      state.viewerFailed = true;
+      if (state.animationId) cancelAnimationFrame(state.animationId);
+      state.animationId = null;
+      state.isRotating = false;
+      [$('#rotate-btn'), $('#reset-btn')].forEach(btn => { if (btn) { btn.disabled = true; btn.setAttribute('aria-pressed', 'false'); } });
       const fallback = $('.model-fallback');
       if (fallback) {
         fallback.classList.remove('hidden');
@@ -181,7 +169,7 @@
         state.model.rotation.y += CONFIG.autoRotateSpeed * 0.01;
       }
       if (state.renderer && state.camera && state.scene) {
-        state.renderer.render(state.scene, state.camera);
+        try { state.renderer.render(state.scene, state.camera); } catch (error) { this.showFallback('3D rendering interrupted — static model preview'); }
       }
     },
 
@@ -191,10 +179,11 @@
       if (!container) return;
       state.camera.aspect = container.offsetWidth / container.offsetHeight;
       state.camera.updateProjectionMatrix();
-      state.renderer.setSize(container.offsetWidth, container.offsetHeight);
+      try { state.renderer.setSize(container.offsetWidth, container.offsetHeight); } catch (error) { this.showFallback('3D resize failed — static model preview'); }
     },
 
     toggleRotation() {
+      if (state.viewerFailed || !state.model) return;
       state.isRotating = !state.isRotating;
       const btn = $('#rotate-btn');
       if (btn) btn.setAttribute('aria-pressed', state.isRotating);
@@ -332,7 +321,8 @@
         e.target.reset();
         $$('.form-group input, .form-group select, .form-group textarea').forEach(field => {
           field.classList.remove('valid', 'error');
-          field.closest('.form-group')?.querySelector('.error-message').textContent = '';
+          const errorMessage = field.closest('.form-group')?.querySelector('.error-message');
+          if (errorMessage) errorMessage.textContent = '';
         });
       }, 1500);
     },

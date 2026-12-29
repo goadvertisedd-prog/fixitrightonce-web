@@ -40,24 +40,20 @@
                     <a href="#showcase" class="btn btn-primary">Explore Collection</a>
                 </div>
             </div>
-            <div class="hero-3d-wrapper" aria-label="Interactive 3D model of Helix Pendant Lamp">
+            <div class="hero-3d-wrapper" aria-label="3D model showcase with static fallback">
                 <canvas id="model-canvas"></canvas>
                 <div class="model-fallback" aria-hidden="false">
                     <div class="fallback-content">
-                        <svg class="fallback-icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                        </svg>
-                        <p>3D model loading...</p>
-                        <p class="fallback-hint">Your browser may not support WebGL</p>
+                        <img class="model-poster" src="model-preview.svg" alt="Static view of the actual gold ring model"><p role="status">Static model preview</p><p class="fallback-hint">Interactive rotation becomes available when 3D rendering is ready.</p>
                     </div>
                 </div>
                 <div class="model-controls">
-                    <button id="rotate-btn" class="control-btn" aria-label="Auto-rotate model">
+                    <button id="rotate-btn" class="control-btn" disabled aria-pressed="false" aria-label="Auto-rotate model">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                             <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
                         </svg>
                     </button>
-                    <button id="reset-btn" class="control-btn" aria-label="Reset view">
+                    <button id="reset-btn" class="control-btn" disabled aria-label="Reset view">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                             <path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/>
                         </svg>
