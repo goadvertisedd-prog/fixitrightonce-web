@@ -961,3 +961,10 @@ ul {
 .model-poster{display:block;width:min(100%,560px);max-height:65%;height:auto;margin:0 auto 1rem;object-fit:contain}
 .model-fallback .fallback-content p{margin:.35rem 0}
 .control-btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Self-contained interactive mesh viewer. */
+#model-canvas{touch-action:pan-y;cursor:grab}
+#model-canvas:active{cursor:grabbing}
+#model-canvas:focus-visible{outline:2px solid #c9a962;outline-offset:-4px}
+.viewer-status{position:absolute;left:1rem;bottom:1rem;right:7rem;font-size:.78rem;color:#f2e5c9;pointer-events:none;margin:0;z-index:2}
+.model-controls{z-index:3}.control-btn[aria-pressed=true]{outline:2px solid #fff;outline-offset:3px}
